@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanti auguri!</title>
+<meta name="claude:search" content="Un sito di auguri di compleanno volutamente scemo. Si soffiano le candeline di una torta disegnata per far partire i coriandoli, si generano complimenti assurdi e si prova a cliccare un bottone che scappa. Colori accesi, stile poster da festa, simile a un biglietto d'auguri animato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festa scema, rumorosa, affettuosa
+   IDEA: un biglietto d'auguri pop-up da cartoleria, troppo entusiasta
+   PICTURE: torta enorme con candeline cliccabili, coriandoli
+   COLOUR and TYPE: rosa shocking dominante, giallo limone, blu elettrico; Bagel Fat One + Nunito
+   LAYOUT: poster centrato, torta grande, poi sezioni scemenze a bande piene */
+:root{color-scheme:light dark;--bg:light-dark(#ff4f9a,#4a0f2c);--ink:light-dark(#2a0618,#fff1f7);--y:#ffe14d;--b:#2f5bff;--card:light-dark(#fff5fa,#2a0a1c);--cardink:light-dark(#2a0618,#fff1f7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bagel Fat One",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,5vw,44px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+button{font:800 17px Nunito,sans-serif;min-height:48px;padding:10px 22px;border-radius:999px;border:3px solid #2a0618;cursor:pointer;box-shadow:4px 4px 0 #2a0618;transition:transform .1s}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #2a0618}
+button:focus-visible{outline:4px solid var(--b);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.flame{animation:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{text-align:center;padding-top:clamp(24px,5vw,56px)}
+.hero h1{font-size:clamp(46px,11vw,112px);color:var(--y);-webkit-text-stroke:3px #2a0618;paint-order:stroke fill;text-shadow:6px 6px 0 #2a0618}
+.name{display:inline-block;color:#fff;background:var(--b);padding:0 .25em;border-radius:.2em;transform:rotate(-3deg);cursor:pointer;-webkit-text-stroke:0;text-shadow:5px 5px 0 #2a0618}
+.sub{font-size:19px;font-weight:800;margin:14px auto 0;max-width:34em}
+.edit{font-size:14px;margin-top:8px;opacity:.85}
+.edit button{min-height:36px;padding:4px 14px;font-size:14px;box-shadow:2px 2px 0 #2a0618;background:#fff;color:#2a0618}
+.cake{width:min(520px,92vw);height:auto;display:block;margin:10px auto 0}
+.flame{transform-origin:center bottom;animation:flick .25s infinite alternate;cursor:pointer}
+@keyframes flick{to{transform:scaleY(1.15) rotate(4deg)}}
+.flame.off{display:none}
+.hint{font-weight:800;font-size:18px;margin:6px 0 0}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <h1>Tanti auguri<br><span class="name" id="nm" title="Clicca per cambiare nome">Amica mia</span>!</h1>
+    <p class="sub">Oggi è ufficialmente il giorno più importante dell'anno. Lo dice la scienza. Più o meno.</p>
+    <div class="edit" id="editBox"><button id="editBtn" type="button">✏️ Cambia nome</button></div>
+    <svg class="cake" viewBox="0 0 520 400" role="img" aria-label="Torta di compleanno con cinque candeline">
+      <ellipse cx="260" cy="372" rx="230" ry="22" fill="#2a0618" opacity=".25"/>
+      <ellipse cx="260" cy="350" rx="225" ry="30" fill="#fff"/>
+      <ellipse cx="260" cy="344" rx="210" ry="24" fill="#e9e9f2"/>
+      <rect x="70" y="250" width="380" height="94" rx="10" fill="#8a3b1f"/>
+      <ellipse cx="260" cy="344" rx="190" ry="20" fill="#6e2d16"/>
+      <rect x="70" y="250" width="380" height="22" fill="#ffd2e6"/>
+      <path d="M70 262 q24 28 48 0 q24 28 48 0 q24 28 48 0 q24 28 48 0 q24 28 48 0 q24 28 48 0 q24 28 48 0 q22 26 44 0 v-12 h-380z" fill="#ffd2e6"/>
+      <ellipse cx="260" cy="250" rx="190" ry="20" fill="#ffe6f1"/>
+      <rect x="110" y="170" width="300" height="82" rx="8" fill="#c94f2b"/>
+      <rect x="110" y="170" width="300" height="20" fill="#fff"/>
+      <path d="M110 180 q20 24 40 0 q20 24 40 0 q20 24 40 0 q20 24 40 0 q20 24 40 0 q20 24 40 0 q20 24 40 0 q10 12 20 0 v-10 h-300z" fill="#fff"/>
+      <ellipse cx="260" cy="170" rx="150" ry="16" fill="#fff"/>
+      <g id="sprinkles"></g>
+      <g id="candles"></g>
+    </svg>
+    <p class="hint" id="hint">Clicca le fiammelle per spegnere le candeline 🎂</p>
+  </div>
+</header>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.card{background:var(--card);color:var(--cardink);border:3px solid #2a0618;border-radius:24px;padding:24px;box-shadow:8px 8px 0 #2a0618;display:flex;flex-direction:column;gap:14px}
+.card p{margin:0}
+.big{font-family:"Bagel Fat One",sans-serif;font-size:24px;line-height:1.2;min-height:3.6em;color:var(--b)}
+:root[data-theme=dark] .big{color:#8fa6ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#8fa6ff}}
+.yb{background:var(--y);color:#2a0618}.bb{background:var(--b);color:#fff}
+.arena{position:relative;height:150px;border:3px dashed currentColor;border-radius:18px;opacity:1}
+.arena button{position:absolute;transition:left .15s,top .15s}
+.meter{height:26px;border:3px solid #2a0618;border-radius:99px;background:#fff;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#ff4f9a 0 12px,#ffe14d 12px 24px);transition:width .6s}
+.small{font-size:14px;opacity:.8}
+</style>
+<section class="band">
+  <div class="wrap duo">
+    <div class="card">
+      <h2>Complimenti scemi</h2>
+      <p class="big" id="comp">Premi il bottone. Fidati.</p>
+      <button class="yb" id="compBtn" type="button">Dammene un altro</button>
+    </div>
+    <div class="card">
+      <h2>Vuoi una fetta di torta?</h2>
+      <div class="arena" id="arena">
+        <button class="yb" id="si" type="button" style="left:12%;top:50px">Sì 🍰</button>
+        <button class="bb" id="no" type="button" style="left:58%;top:50px">No</button>
+      </div>
+      <p id="ans" class="small">Scegli con calma. (Non hai scelta.)</p>
+    </div>
+    <div class="card">
+      <h2>Livello di festa</h2>
+      <div class="meter"><i id="lvl"></i></div>
+      <p id="lvlTxt">0% — sei ancora in pigiama.</p>
+      <button class="yb" id="party" type="button">Aumenta la festa 🎉</button>
+    </div>
+    <div class="card">
+      <h2>Età ufficiale</h2>
+      <p class="big" id="age">Calcolo in corso…</p>
+      <p class="small">Calcolata con un algoritmo segretissimo e del tutto inaffidabile.</p>
+      <button class="bb" id="ageBtn" type="button">Ricalcola</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.wish{background:var(--y);color:#2a0618;text-align:center;border-top:3px solid #2a0618}
+.wish p{font-size:20px;font-weight:800;max-width:32em;margin:16px auto 0}
+.wish .sign{font-size:16px;font-weight:500;margin-top:18px}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9}
+</style>
+<footer class="band wish">
+  <div class="wrap">
+    <h2>Il messaggio serio (l'unico)</h2>
+    <p>Che quest'anno ti porti risate a crepapelle, gente bella intorno e almeno una fetta di torta al giorno. Sei una forza. Non cambiare mai, tranne la password del Wi‑Fi.</p>
+    <p class="sign">Con affetto (e zero talento per la grafica) 💛</p>
+  </div>
+</footer>
+<canvas id="fx"></canvas>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const nm=$('nm');
+const setName=n=>{n=(n||'').trim().slice(0,30);nm.textContent=n||'Amica mia';document.title='Tanti auguri '+(n||'')+'!'};
+const fromHash=()=>{try{return decodeURIComponent(location.hash.slice(1)).replace(/[-_]/g,' ')}catch(e){return ''}};
+setName(fromHash());
+if(fromHash())$('editBox').style.display='none';
+addEventListener('hashchange',()=>setName(fromHash()));
+const edit=()=>{
+  const box=$('editBox');
+  box.innerHTML='<input id="ni" maxlength="30" placeholder="Nome della festeggiata" style="font:16px Nunito;padding:8px 12px;border-radius:12px;border:3px solid #2a0618;min-height:44px"> <button id="ok" type="button">OK</button>';
+  const i=$('ni');i.value=nm.textContent==='Amica mia'?'':nm.textContent;i.focus();
+  const go=()=>{const v=i.value.trim();setName(v);try{location.hash=v.replace(/[^\p{L}\p{N}]+/gu,'-')}catch(e){}box.innerHTML='<span>Fatto! 🎉</span>'};
+  $('ok').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};
+};
+$('editBtn').onclick=edit;nm.onclick=edit;
+
+/* torta */
+const NS='http://www.w3.org/2000/svg';
+const cols=['#2f5bff','#ffe14d','#ff4f9a','#2fd18b','#ff8a2a'];
+let sp='';for(let k=0;k<26;k++){const x=125+Math.random()*270,y=196+Math.random()*48;sp+=`<rect x="${x}" y="${y}" width="10" height="4" rx="2" fill="${cols[k%5]}" transform="rotate(${Math.random()*180} ${x} ${y})"/>`}
+$('sprinkles').innerHTML=sp;
+let lit=5;
+$('candles').innerHTML=[150,205,260,315,370].map((x,k)=>`<rect x="${x-7}" y="100" width="14" height="70" rx="4" fill="${cols[k]}" stroke="#2a0618" stroke-width="2"/><line x1="${x}" y1="100" x2="${x}" y2="90" stroke="#2a0618" stroke-width="2"/><g class="flame" data-k="${k}"><ellipse cx="${x}" cy="74" rx="16" ry="24" fill="transparent"/><path d="M${x} 56 q12 16 0 34 q-12 -18 0 -34z" fill="#ffb21a"/><path d="M${x} 68 q6 9 0 20 q-6 -11 0 -20z" fill="#fff6b0"/></g>`).join('');
+const hints=['Una spenta! Ne mancano 4','Brava! Ancora 3','Altre 2, forza polmoni','Ultima! Esprimi un desiderio…'];
+document.querySelectorAll('.flame').forEach(f=>f.addEventListener('click',()=>{
+  if(f.classList.contains('off'))return;f.classList.add('off');lit--;
+  if(lit>0){$('hint').textContent=hints[4-lit-1]||'';}
+  else{$('hint').textContent='🎉 DESIDERIO REGISTRATO. Non dirlo a nessuno! 🎉';boom(220);}
+}));
+
+/* complimenti */
+const C=['Sei più bella di un parcheggio libero sotto casa.','Hai la stessa energia di un caffè doppio alle 8 di mattina.','Se fossi una pizza saresti una margherita: classica, perfetta, insostituibile.','Il tuo senso dell\'umorismo dovrebbe essere patrimonio UNESCO.','Sei la notifica che tutti sperano di ricevere.','Invecchi come il vino. Anzi, come il formaggio buono.','Sei il motivo per cui i gruppi WhatsApp hanno senso.','Hai più carisma di un gatto che fa cadere un bicchiere.','Se la simpatia fosse tassata saresti in bancarotta.','Sei così forte che le cipolle piangono quando ti vedono.','Più rara di un treno in orario.','Il calendario oggi ha messo il vestito buono per te.'];
+let last=-1;$('compBtn').onclick=()=>{let i;do{i=Math.floor(Math.random()*C.length)}while(i===last);last=i;$('comp').textContent=C[i];boom(25)};
+
+/* bottone che scappa */
+const no=$('no'),ar=$('arena');let fug=0;
+const run=()=>{const W=ar.clientWidth-no.offsetWidth-8,H=ar.clientHeight-no.offsetHeight-8;no.style.left=Math.max(4,Math.random()*W)+'px';no.style.top=Math.max(4,Math.random()*H)+'px';fug++;
+  const t=['Ehi! Dove vai?','Il "No" è in ferie.','Il "No" non è disponibile al momento.','Arrenditi, è una festa.','Ok, ora è solo imbarazzante.'];$('ans').textContent=t[Math.min(fug-1,t.length-1)]};
+no.addEventListener('mouseenter',run);no.addEventListener('click',e=>{e.preventDefault();run()});no.addEventListener('touchstart',e=>{e.preventDefault();run()},{passive:false});
+$('si').onclick=()=>{$('ans').textContent='Risposta corretta! Fetta extra-large in arrivo 🍰';boom(80)};
+
+/* livello festa */
+let L=0;const LT=[[0,'sei ancora in pigiama.'],[20,'hai messo le scarpe. Progressi.'],[40,'qualcuno ha acceso la musica.'],[60,'stai ballando male ma con convinzione.'],[80,'i vicini stanno chiamando.'],[100,'FESTA MASSIMA. Il server non regge.'],[101,'oltre il 100%. La fisica si arrende.']];
+$('party').onclick=()=>{L+=20;const shown=Math.min(L,100);$('lvl').style.width=shown+'%';const m=LT.filter(x=>x[0]<=L).pop();$('lvlTxt').textContent=(L>100?L:shown)+'% — '+m[1];boom(L>=100?150:30)};
+
+/* età */
+const A=['18 (per sempre)','Giovane dentro, giovanissima fuori','Classificata','Abbastanza per sapere, troppo poco per ammetterlo','Un numero a caso tra 18 e 19','Età: sì','Più di ieri, meno di domani'];
+const age=()=>{$('age').textContent=A[Math.floor(Math.random()*A.length)]};age();$('ageBtn').onclick=age;
+
+/* coriandoli */
+const cv=$('fx'),cx=cv.getContext('2d');let P=[],raf=0;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio};size();addEventListener('resize',size);
+function boom(n){if(rm)n=Math.ceil(n/2);const d=devicePixelRatio;for(let k=0;k<n;k++)P.push({x:Math.random()*cv.width,y:-20*d-Math.random()*cv.height*.3,vx:(Math.random()-.5)*4*d,vy:(2+Math.random()*4)*d,r:Math.random()*6,s:(6+Math.random()*8)*d,c:cols[k%5],a:Math.random()*6});if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.y<cv.height+40);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.a+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}raf=P.length?requestAnimationFrame(tick):0}
+setTimeout(()=>boom(120),400);
+}
+</script>
+</body>
+</html>
