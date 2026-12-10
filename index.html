@@ -131,10 +131,16 @@ button:focus-visible{outline:4px solid var(--b);outline-offset:3px}
 const $=id=>document.getElementById(id);
 const nm=$('nm');
 const setName=n=>{n=(n||'').trim().slice(0,30);nm.textContent=n||'Amica mia';document.title='Tanti auguri '+(n||'')+'!'};
-const fromHash=()=>{try{return decodeURIComponent(location.hash.slice(1)).replace(/[-_]/g,' ')}catch(e){return ''}};
-setName(fromHash());
-if(fromHash())$('editBox').style.display='none';
-addEventListener('hashchange',()=>setName(fromHash()));
+const fromUrl=()=>{try{
+  const q=new URLSearchParams(location.search);
+  let n=q.get('nome')||q.get('name')||'';
+  if(!n&&location.search.length>1&&!location.search.includes('='))n=location.search.slice(1);
+  if(!n)n=location.hash.slice(1);
+  return decodeURIComponent(n).replace(/[-_+]/g,' ').trim();
+}catch(e){return ''}};
+const lock=()=>{if(fromUrl()){$('editBox').style.display='none';nm.onclick=null;nm.style.cursor='default';nm.removeAttribute('title')}};
+setName(fromUrl());
+addEventListener('hashchange',()=>{setName(fromUrl());lock()});
 const edit=()=>{
   const box=$('editBox');
   box.innerHTML='<input id="ni" maxlength="30" placeholder="Nome della festeggiata" style="font:16px Nunito;padding:8px 12px;border-radius:12px;border:3px solid #2a0618;min-height:44px"> <button id="ok" type="button">OK</button>';
@@ -143,6 +149,7 @@ const edit=()=>{
   $('ok').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};
 };
 $('editBtn').onclick=edit;nm.onclick=edit;
+lock();
 
 /* torta */
 const NS='http://www.w3.org/2000/svg';
